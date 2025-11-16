@@ -1,128 +1,47 @@
-# Portfolio Website - [loikfekkai.dev](https://loikfekkai.dev)
+# loikfekkai.dev
 
-![Project Status: Active](https://img.shields.io/badge/Project_Status-Active-green)
+My portfolio, live at [loikfekkai.dev](https://loikfekkai.dev). English and French.
+
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.0.2-blue)
-![React](https://img.shields.io/badge/React-18.2-blue)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-blue)
+![React](https://img.shields.io/badge/React-18-blue)
 
-An internationalized portfolio website built with React, showcasing professional experience and projects using a clean architecture pattern.
+## A proof of concept
 
-## Features
+This site is a playground. I used it to try an MVP-style architecture (views, presenters, controllers, services) in a React app, on something small enough to throw away.
 
-- 🌍 Internationalization (English/French)
-- 📱 Fully responsive layout
-- ⚡ Optimized performance
-- 🧩 Modular architecture
+It is not the most maintainable way to build a portfolio, and I would not do it this way for a client. A page of static content does not need presenters and a service container. The point was to see where the pattern helps and where it only adds files.
 
-## Tech Stack
+## Stack
 
-- **React** - Frontend library for building user interfaces
-- **Vite** - Next generation frontend tooling
-- **Tailwind CSS** - Utility-first CSS framework
-- **HeadlessUI** - Unstyled, accessible UI components
-- **React Router** - Client-side routing
-- **TypeScript** - Static typing for enhanced development experience
+React, Vite, TypeScript, Tailwind CSS, Headless UI, React Router, i18next, Framer Motion.
 
-## Project Overview
+## How it is organized
 
-This project demonstrates how to build a scalable React application using clean architecture principles. Instead of placing all logic within components or relying solely on state management libraries, it utilizes a thoughtful approach with clear boundaries between different parts of the application.
+- `src/pages`: one folder per route (about, resume, works, contact).
+- `src/shared/components`: views. They take props and render.
+- `src/shared/presentation`: the `Presenter` base and the `usePresenter` hook that connects a presenter to a component.
+- `src/shared/services`: translation, mailing, notifications, logging, cache, storage.
+- `src/shared/composition`: the container that builds the services.
+- `src/shared/persistence`: `GlobalStore`, a small subscribable store (language preference, for example).
 
-By implementing the MVP (Model-View-Presenter) pattern along with controllers, the project achieves a separation of concerns, making the codebase more maintainable, testable, and scalable.
+A controller such as `LangController` sits between a view and the services when an interaction touches more than one of them.
 
-### The Big Picture
-
-```
-Frontend (React + Vite)
-   │
-   ├── Views (React Components)
-   │      Pure presentation, no business logic
-   │
-   ├── Controllers
-   │      Handle user interactions and coordinate services
-   │
-   ├── Presenters
-   │      Manage view state and presentation logic
-   │
-   ├── ViewModels
-   │      Immutable data structures for views
-   │
-   ├── Services
-   │      Core business logic and external integrations
-   │
-   └── Domain Objects
-         The building blocks of my business logic
-```
-
-## Architecture
-
-The project follows a clean architecture pattern with clear separation of concerns, implementing the MVP (Model-View-Presenter) pattern with additional controllers for complex interactions.
-
-### Core Architectural Components
-
-#### 1. Presentation Layer
-
-- **View (React Components)**
-  - Purely presentational components
-  - Receive data through props
-  - Emit user actions to presenters/controllers
-- **Presenter**
-
-  - Manages view state through ViewModels
-  - Handles business logic
-  - Communicates with services
-
-#### 2. Domain Layer
-
-- **Services**
-
-  - Handle core business logic
-  - Provide interfaces for data operations
-  - Examples: `TranslatingService`, `MailingService`, `NotificationsService`
-
-- **Controllers**
-  - Handle complex user interactions
-  - Coordinate between multiple services
-  - Example: `LangController` for language switching
-
-#### 3. Data Layer
-
-- **Cache**
-  - Manages application state
-  - Provides subscription mechanism
-  - Example: `GlobalCache` for language preferences
-
-## Getting Started
-
-1. Clone the repository
+## Running it
 
 ```bash
 git clone https://github.com/Lokicoule/loikfekkai.dev.git
-```
-
-2. Install dependencies
-
-```bash
+cd loikfekkai.dev
 npm install
-```
-
-3. Start the development server
-
-```bash
 npm run dev
 ```
 
-## Contributing
+Node 24 is required. `npm test` runs the Vitest suite.
 
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+## Inspiration
 
-## Prior art and inspirations
-
-- [DDD Forum](https://github.com/stemmlerjs/dddforumv2)
+[DDD Forum](https://github.com/stemmlerjs/dddforumv2)
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE.md](LICENSE.md) file for details.
+MIT
